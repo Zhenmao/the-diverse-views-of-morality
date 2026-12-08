@@ -1,0 +1,228 @@
+/* Reset */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: currentColor;
+}
+
+/* Custom properties */
+:root {
+  /* https://www.fluid-type-scale.com/calculate?minFontSize=16&minWidth=400&minRatio=1.125&maxFontSize=18&maxWidth=960&maxRatio=1.25&steps=sm%2Cmd%2Clg%2Cxl%2C2xl%2C3xl%2C4xl%2C5xl&baseStep=md&prefix=fs&useContainerWidth=false&includeFallbacks=false&useRems=true&remValue=16&decimals=2&previewFont=Inter&previewText=Almost+before+we+knew+it%2C+we+had+left+the+ground&previewWidth=1280 */
+  --font-size-sm: clamp(0.89rem, 0.03vi + 0.88rem, 0.9rem);
+  --font-size-md: clamp(1rem, 0.36vi + 0.91rem, 1.13rem);
+  --font-size-lg: clamp(1.13rem, 0.8vi + 0.92rem, 1.41rem);
+  --font-size-xl: clamp(1.27rem, 1.41vi + 0.91rem, 1.76rem);
+  --font-size-2xl: clamp(1.42rem, 2.21vi + 0.87rem, 2.2rem);
+  --font-size-3xl: clamp(1.6rem, 3.27vi + 0.78rem, 2.75rem);
+  --font-size-4xl: clamp(1.8rem, 4.66vi + 0.64rem, 3.43rem);
+  --font-size-5xl: clamp(2.03rem, 6.47vi + 0.41rem, 4.29rem);
+
+  --font-size-vis-2xs: 10px;
+  --font-size-vis-xs: 12px;
+  --font-size-vis-sm: 14px;
+  --font-size-vis-md: 16px;
+
+  --font-family-header: "Bree Serif", serif;
+  --font-family-body: "Rubik", sans-serif;
+
+  --font-weight-normal: 400;
+  --font-weight-bold: 700;
+
+  --line-height-body: 1.5;
+  --line-height-header: 1.1;
+
+  --color-background: #faf7f8;
+  --color-text: #010101;
+  --color-text-muted: #474747;
+  --color-stroke: #919191;
+  --color-accent: #1c4857;
+}
+
+/* Typography */
+body {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
+
+h1 {
+  font-family: var(--font-family-header);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-header);
+}
+
+hgroup p {
+  margin-block-start: 0.5em;
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-header);
+}
+
+.footer {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* Layout */
+main {
+  margin-block: 4rem;
+}
+
+article {
+  width: min(100% - 2rem, 60rem);
+  margin-inline: auto;
+  display: grid;
+  gap: 2rem;
+}
+
+/* Control */
+:root {
+  --ss-primary-color: var(--color-accent);
+}
+
+.control {
+  margin-block-end: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+
+  label {
+    flex-shrink: 0;
+  }
+
+  .ss-main {
+    flex: 1 1 480px;
+  }
+}
+
+.option__code {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  width: 20px;
+  height: 20px;
+  margin-inline-end: 1ch;
+  border-radius: 50%;
+  border: 1px solid var(--color-background);
+  color: var(--color-background);
+  background-color: var(--ss-primary-color);
+}
+
+/* Chart */
+.chart {
+  position: relative;
+
+  svg {
+    overflow: visible;
+  }
+
+  text {
+    fill: currentColor;
+  }
+
+  .axis {
+    font-size: var(--font-size-vis-sm);
+
+    line {
+      stroke: var(--color-stroke);
+    }
+
+    .row-name {
+      font-size: var(--font-size-vis-md);
+      font-weight: var(--font-weight-bold);
+    }
+  }
+
+  .dot {
+    font-size: var(--font-size-vis-2xs);
+    font-weight: var(--font-weight-bold);
+
+    text {
+      fill: var(--color-background);
+      stroke: currentColor;
+      stroke-width: 2px;
+      paint-order: stroke;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      user-select: none;
+    }
+
+    &.is-active {
+      stroke-width: 4px;
+      paint-order: stroke;
+      stroke: var(--color-accent);
+    }
+  }
+
+  .highlight {
+    path,
+    circle {
+      fill: none;
+      stroke: var(--color-accent);
+    }
+  }
+}
+
+/* Tooltip */
+.tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  background-color: var(--color-fill);
+  border: 1px solid var(--color-accent);
+  padding: 0.25em 0.5em;
+  border-radius: 4px;
+  font-size: var(--font-size-vis-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.04em;
+  color: var(--color-background);
+  -webkit-text-stroke: 2px var(--color-text);
+  paint-order: stroke;
+  text-align: center;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    visibility 0.15s,
+    opacity 0.15s;
+
+  &.is-active {
+    visibility: visible;
+    opacity: 1;
+  }
+}
